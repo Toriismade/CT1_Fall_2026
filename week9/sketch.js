@@ -43,12 +43,11 @@ function draw() {
 
  image(video, 0, 0);
 
-  // 目标点：默认在画面中间
+
   let targetX = width / 2;
   let targetY = height / 2;
 
-  // 如果看到手，目标点就是食指指尖
-  // 每只手有 21 个关键点，编号 8 是食指指尖
+
   if (hands.length > 0) {
     let fingerTip = hands[0].keypoints[8];
     targetX = fingerTip.x;
@@ -80,9 +79,9 @@ function draw() {
   }
 
   noStroke();
-  fill(255);                                       // 白色，在摄像头画面上更容易看清
-  text('count ' + countSlider.value(), 10, 20);    // count 后面加个空格
-  text('seek ' + seekSlider.value(), 10, 40);      // seek 后面加个空格
+  fill(255);                                      
+  text('count ' + countSlider.value(), 10, 20);    
+  text('seek ' + seekSlider.value(), 10, 40);      
 
 }
 
