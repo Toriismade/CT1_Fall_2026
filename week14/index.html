@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <link href="style.css"
+    rel="stylesheet">
+    <title>Documentation</title>
+</head>
+
+<body>
+<header>
+    <img src="moon.jpg" alt="ocarina of time-opening">
+</header>
+ <main>
+    <h1>Documentation</h1>
+    <h2>INSPIRATION</h2>
+        <p class="p-regular">
+            Recently, Nintendo released a remake of The Legend of Zelda: Ocarina of Time. The game has the mechanism based on  instrumental playing, and includes wonderful music. 
+            <br>Moved by the soundtracks, I decide to design an instrument that allows me to play music from Zelda.
+        </p>
+        <img src="screenshots.png" alt="screenshots of ocarina of time"  height="300">
+
+    <h2>STAGE1-Analyze</h2>
+        <p class="p-regular">
+            I sent the soundtrack to AI in order to analyze the musical elements and their filtering, timbre, vibrato and harmonics.
+            <br>The piece has two main layers, melody and accompaniment. The melofy is consisted of a ocarina-like wind instrument. 
+            The accompaniment is consisted of a long sustained notes in the low register, like a synth pad bed, with piano-style broken chords on top.
+            <br>I keep the ocarina as melody and the pad as the accompaniment, then add reverb and sense of space.
+             </p>
+            <h3>My plan of instument:</h3>
+             <p class="p-regular">
+            <br>joystick: switching octave
+            <br>ultrasonic sensor: reverb level
+            <br>button 1: looper
+            <br>button 1: erase exsiting loop
+        </p>
+
+    <h2>STAGE2-Sound Adjust1</h2>
+        <audio controls>
+        <source src="sound1.mp3" type="audio/mpeg" alt="sound1">
+        </audio>
+        <audio controls>
+        <source src="sound2.mp3" type="audio/mpeg" alt="sound1">
+        </audio>
+         <audio controls>
+        <source src="sound3.mp3" type="audio/mpeg" alt="sound1">
+        </audio>
+        <p class="p-regular">
+        At first, the sound sounded very flat and stiff. I tried adjusting it several times, including the overall harmony and transitions, but the effect still needed improvement.
+        <br>Then I tried to use sampling from the real instrument, but it also didn't work well. So I turned back to the previous plan.
+        </p>
+
+    <h2>STAGE3-Interface & Connection</h2>
+        <img src="Rupees.jpg" alt="inspiration"  height="200" >
+        <img src="rubi.png" alt="layout"  height="200" >
+        <p class="p-regular">
+        I came up with the interface using elements from Zelda. The keyboard was consisted of the currency in Zelda - Rupees.
+        <br>When I was connecting the components on breadboard, I found that it was necessary to have a clear representation of what is connected. So I added some UI to show the status of components.
+        </p>
+        <img src="UI.png" alt="interface"  height="400" >
+        <img src="p1.jpeg" alt="connection"  height="400" >
+
+    <h2>STAGE4-Sound Adjust2</h2>
+        <p class="p-regular">
+        When I successfully linked the components, I encontered another problem: when the melody and accompaniment are overlapping, it created a noise-like sound, which didn't occur as I solo the track.
+        <br>Reading the Processing Sound library's source code showed that its built-in Reverb was the cause. The feedback in its comb filters is commented out, and the input is never scaled down. As a result, the "reverb" is really just a set of short delays stacked together. It boosted some pitches several times over, so sustained pad notes pushed the mix into clipping, and it produced no real reverb tail. To fix this, I rebuilt the audio on JSyn, the engine underneath the library. The new version has a proper Freeverb, a master volume with headroom, and smooth per-sample volume changes.
+    </p>
+    <video src="v2.mov" alt="noise problem" width="600" controls></video>
+    <video src="v3.mov" alt="fixed" width="600" controls></video>
+    
+
+ </main>
+</body>
+</html>
